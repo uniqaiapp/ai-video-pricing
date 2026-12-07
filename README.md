@@ -313,7 +313,7 @@ Corrections are welcome as issues or pull requests; the [price correction](.gith
 
 ## License
 
-Data (`data/`, `examples/`, `references/`) is [CC BY 4.0](LICENSE); scripts and everything else are [MIT](LICENSE). © UniqAI
+Data and docs (`data/`, `examples/`, `references/`): CC BY 4.0 ([LICENSE](LICENSE)), attribution "UniqAI, https://github.com/uniqaiapp/ai-video-pricing". Code (scripts, tests, SKILL.md, adapters): MIT ([LICENSE-CODE](LICENSE-CODE)) © UniqAI. Which paths fall under which: see [NOTICE](NOTICE).
 
 ---
 
