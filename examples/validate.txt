@@ -1,1 +1,1 @@
-ok: 70 rows, 65 published
+ok: 75 rows, 70 published
