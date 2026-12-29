@@ -9,7 +9,7 @@
 [![License: CC BY 4.0 + MIT](https://img.shields.io/badge/license-CC_BY_4.0_%2B_MIT-d1fe17?style=flat-square&labelColor=0d0f12)](LICENSE)
 [![Claude Code skill](https://img.shields.io/badge/Claude_Code-skill-d1fe17?style=flat-square&labelColor=0d0f12)](#インストール)
 [![Zero dependencies](https://img.shields.io/badge/dependencies-0-d1fe17?style=flat-square&labelColor=0d0f12)](#使い方)
-[![Prices checked](https://img.shields.io/badge/prices_checked-2026--11--18-d1fe17?style=flat-square&labelColor=0d0f12)](#料金表)
+[![Prices checked](https://img.shields.io/badge/prices_checked-2026--12--29-d1fe17?style=flat-square&labelColor=0d0f12)](#料金表)
 [![Made by UniqAI](https://img.shields.io/badge/made_by-UniqAI-fdfc07?style=flat-square&labelColor=0d0f12)](https://uniqai.app/?utm_source=github&utm_medium=readme-ja&utm_campaign=ai-video-pricing)
 
 # ai-video-pricing：AI動画は1秒いくらか、Kling・Veo・Runway・Luma の料金比較
@@ -46,7 +46,7 @@ node scripts/avp.mjs quote --plan-price 15 --credits 625 --credits-per-second 12
 
 1 秒あたりの価格順に並んでいます。クリップ = ベンダーが明記している、得られる秒数・解像度・音声の有無です。2 つのセルを比べるのは、クリップ列が一致しているときだけにしてください。`not published` は、ベンダーがアプリやコンソールの中でしか価格を表示していないことを意味します。[`data/prices.json`](data/prices.json) から `node scripts/avp.mjs readme --write` で生成され、この表とデータが食い違うとテストが失敗します。
 
-直近の行の確認日は 2026-11-18 です。各行に個別の確認日を記載しています。
+直近の行の確認日は 2026-12-29 です。各行に個別の確認日を記載しています。
 
 <!-- prices:start -->
 | サービス | モデル | クリップ | 料金の基準 | $ / 秒 | 計算式 | 出典 | 確認日 |
@@ -69,6 +69,7 @@ node scripts/avp.mjs quote --plan-price 15 --credits 625 --credits-per-second 12
 | **Google Flow** | Veo 3.1 Fast | 8 s, audio | Google AI Pro ($19.99/mo, 1,000 Flow credits) | **$0.050** | 20 cr × ($19.99 ÷ 1,000 cr) ÷ 8 s | [Flow credits](https://support.google.com/flow/answer/16526234?hl=en) | 2026-10-28 |
 | **Runway API** | Gen-4 Turbo | — | pay-as-you-go ($0.01 per credit) | **$0.050** | 5 cr/s × $0.01/cr | [Runway API pricing](https://docs.dev.runwayml.com/guides/pricing/) | 2026-10-28 |
 | **MiniMax API** | Hailuo 2.3 | 10 s, 768p | pay-as-you-go, per clip | **$0.056** | $0.56 ÷ 10 s | [MiniMax video pricing](https://platform.minimax.io/docs/guides/pricing-video) | 2026-10-28 |
+| **Deftrouter API** | Seedance 2.0 Mini | 720p | pay-as-you-go, no video reference | **$0.057** | $0.0567/s published | [Deftrouter API rates](https://api.deftrouter.com/v1/pricing) | 2026-12-29 |
 | **Luma app** | Ray3.2 | 5 s, 720p | Plus plan ($30/mo, 10,000 credits) | **$0.060** | 100 cr × ($30.00 ÷ 10,000 cr) ÷ 5 s | [Luma pricing](https://lumalabs.ai/pricing) | 2026-10-28 |
 | **Luma API** | Ray3.2 | 5 s, 720p | pay-as-you-go, per 5-second block | **$0.060** | $0.30 ÷ 5 s | [Luma API pricing](https://lumalabs.ai/api/pricing) | 2026-10-28 |
 | **BytePlus ModelArk API** | Seedance 2.0 | 480p | pay-as-you-go (token-billed; BytePlus publishes the per-second equivalent) | **$0.070** | $0.07/s published | [ModelArk pricing](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-pricing) | 2026-10-28 |
@@ -261,7 +262,7 @@ node tests/run.mjs
 - ここにある数字はすべて、記載の日付にリンク先のベンダーページから読み取ったものか、そうした数字からセル内の計算式で算出したものです。推定値はありません。価格を隠しているベンダーは `not_published` の行になります。
 - このデータセットは、標準的な月額課金における有料出力の価格を扱います。毎日の無料クレジット、初月のプロモーション、年払い割引、ウォーターマーク、商用ライセンスの段階、「無制限」モード、クレジットの繰り越し、API の最低利用額は、一部のユーザーにとって実質価格を変えます。これらは `notes` と[方法論](references/methodology.md)に書かれており、数字には含まれていません。
 - UniqAI 自身の行も他社とまったく同じルールに従っています。プランなしで誰でも買える 2 つのパックと、下限としての最大パックです。UniqAI は Kling 3.0 と Wan 2.5 では安い入口のひとつ、Veo 3 では高い入口のひとつであり、表はそのとおりに示しています。
-- この README にある行数・サービス数・モデル数は `node scripts/avp.mjs validate`（`ok: 70 rows, 65 published`）と例から来ています。利用数、ダウンロード数、人気の数字はありません。正直な数字を持っていないからです。
+- この README にある行数・サービス数・モデル数は `node scripts/avp.mjs validate`（`ok: 71 rows, 66 published`）と例から来ています。利用数、ダウンロード数、人気の数字はありません。正直な数字を持っていないからです。
 - 解像度の表記はベンダーのものをそのまま使い、正規化していません。データセットは USD と英語で、上記のベンダーを対象としており、網羅性は主張しません。
 
 ## FAQ
