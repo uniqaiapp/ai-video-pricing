@@ -9,7 +9,7 @@
 [![License: CC BY 4.0 + MIT](https://img.shields.io/badge/license-CC_BY_4.0_%2B_MIT-d1fe17?style=flat-square&labelColor=0d0f12)](LICENSE)
 [![Claude Code skill](https://img.shields.io/badge/Claude_Code-skill-d1fe17?style=flat-square&labelColor=0d0f12)](#installation)
 [![Zero dependencies](https://img.shields.io/badge/dependencies-0-d1fe17?style=flat-square&labelColor=0d0f12)](#verwendung)
-[![Prices checked](https://img.shields.io/badge/prices_checked-2026--11--18-d1fe17?style=flat-square&labelColor=0d0f12)](#die-tabelle)
+[![Prices checked](https://img.shields.io/badge/prices_checked-2026--12--29-d1fe17?style=flat-square&labelColor=0d0f12)](#die-tabelle)
 [![Made by UniqAI](https://img.shields.io/badge/made_by-UniqAI-fdfc07?style=flat-square&labelColor=0d0f12)](https://uniqai.app/?utm_source=github&utm_medium=readme-de&utm_campaign=ai-video-pricing)
 
 # ai-video-pricing: KI-Video-Kosten pro Sekunde, Kling vs. Veo vs. Runway vs. Luma
@@ -46,7 +46,7 @@ Der erste Befehl gibt die fünf günstigsten veröffentlichten 720p-Zeilen mit i
 
 Sortiert nach Preis pro Sekunde. Clip = gelieferte Sekunden, Auflösung und Audio, so wie der Anbieter sie angibt; vergleichen Sie zwei Zellen nur, wenn die Clip-Spalte übereinstimmt. `not published` bedeutet, dass der Anbieter den Preis nur in seiner App oder Konsole zeigt. Erzeugt mit `node scripts/avp.mjs readme --write` aus [`data/prices.json`](data/prices.json); ein Test schlägt fehl, wenn Tabelle und Daten voneinander abweichen.
 
-Die zuletzt geprüfte Zeile ist vom 2026-11-18. Jede Zeile hat ein eigenes Prüfdatum.
+Die zuletzt geprüfte Zeile ist vom 2026-12-29. Jede Zeile hat ein eigenes Prüfdatum.
 
 <!-- prices:start -->
 | Dienst | Modell | Clip | Preisbasis | $ / s | Formel | Quelle | Geprüft |
@@ -69,6 +69,7 @@ Die zuletzt geprüfte Zeile ist vom 2026-11-18. Jede Zeile hat ein eigenes Prüf
 | **Google Flow** | Veo 3.1 Fast | 8 s, audio | Google AI Pro ($19.99/mo, 1,000 Flow credits) | **$0.050** | 20 cr × ($19.99 ÷ 1,000 cr) ÷ 8 s | [Flow credits](https://support.google.com/flow/answer/16526234?hl=en) | 2026-10-28 |
 | **Runway API** | Gen-4 Turbo | — | pay-as-you-go ($0.01 per credit) | **$0.050** | 5 cr/s × $0.01/cr | [Runway API pricing](https://docs.dev.runwayml.com/guides/pricing/) | 2026-10-28 |
 | **MiniMax API** | Hailuo 2.3 | 10 s, 768p | pay-as-you-go, per clip | **$0.056** | $0.56 ÷ 10 s | [MiniMax video pricing](https://platform.minimax.io/docs/guides/pricing-video) | 2026-10-28 |
+| **Deftrouter API** | Seedance 2.0 Mini | 720p | pay-as-you-go, no video reference | **$0.057** | $0.0567/s published | [Deftrouter API rates](https://api.deftrouter.com/v1/pricing) | 2026-12-29 |
 | **Luma app** | Ray3.2 | 5 s, 720p | Plus plan ($30/mo, 10,000 credits) | **$0.060** | 100 cr × ($30.00 ÷ 10,000 cr) ÷ 5 s | [Luma pricing](https://lumalabs.ai/pricing) | 2026-10-28 |
 | **Luma API** | Ray3.2 | 5 s, 720p | pay-as-you-go, per 5-second block | **$0.060** | $0.30 ÷ 5 s | [Luma API pricing](https://lumalabs.ai/api/pricing) | 2026-10-28 |
 | **BytePlus ModelArk API** | Seedance 2.0 | 480p | pay-as-you-go (token-billed; BytePlus publishes the per-second equivalent) | **$0.070** | $0.07/s published | [ModelArk pricing](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-pricing) | 2026-10-28 |
@@ -261,7 +262,7 @@ Um die Erinnerung in Ihrem eigenen Daten-Repository zu nutzen, kopieren Sie den 
 - Jede Zahl hier wurde entweder am angegebenen Datum von der verlinkten Anbieterseite gelesen oder mit der Formel in der Zelle aus solchen Zahlen berechnet. Nichts ist geschätzt. Ein Anbieter, der seinen Preis verbirgt, bekommt eine `not_published`-Zeile.
 - Der Datensatz bewertet bezahlte Ausgabe bei regulärer monatlicher Abrechnung. Tägliche Gratis-Credits, Aktionen für den ersten Monat, Jahresrabatte, Wasserzeichen, kommerzielle Lizenzstufen, „Unlimited“-Modi, Credit-Übertrag und API-Mindestabnahmen verändern den effektiven Preis für manche Nutzer; sie stehen in `notes` und in der [Methodik](references/methodology.md), nicht in der Zahl.
 - Die eigenen Zeilen von UniqAI folgen derselben Regel wie alle anderen: die zwei Pakete, die jeder ohne Tarif kaufen kann, plus die größten Pakete als Untergrenze. UniqAI ist für Kling 3.0 und Wan 2.5 einer der günstigeren Wege und für Veo 3 einer der teureren; die Tabelle sagt das auch.
-- Die Zahlen zu Zeilen, Diensten und Modellen in dieser README stammen aus `node scripts/avp.mjs validate` (`ok: 70 rows, 65 published`) und den Beispielen. Es gibt hier keine Nutzungs-, Download- oder Beliebtheitszahlen, weil wir keine ehrlichen haben.
+- Die Zahlen zu Zeilen, Diensten und Modellen in dieser README stammen aus `node scripts/avp.mjs validate` (`ok: 71 rows, 66 published`) und den Beispielen. Es gibt hier keine Nutzungs-, Download- oder Beliebtheitszahlen, weil wir keine ehrlichen haben.
 - Auflösungsbezeichnungen sind die des Anbieters und nicht normalisiert. Der Datensatz ist in USD und auf Englisch und deckt die oben genannten Anbieter ab; er erhebt keinen Anspruch auf Vollständigkeit.
 
 ## FAQ
